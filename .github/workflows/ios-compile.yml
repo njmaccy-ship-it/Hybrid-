@@ -1,0 +1,30 @@
+name: HYBRID iOS compile check
+on:
+  push:
+    branches: [ios-preparation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: xcodebuild -version
+      - run: npm install --no-audit --no-fund
+      - run: npm run ios:init
+      - run: |
+          npm run ios:sync
+          ICON_DIR=ios/App/App/Assets.xcassets/AppIcon.appiconset
+          test -d "$ICON_DIR"
+          sips -z 1024 1024 ../icon-512.png --out "$ICON_DIR/AppIcon-1024.png"
+          printf '%s\n' '{"images":[{"filename":"AppIcon-1024.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > "$ICON_DIR/Contents.json"
+      - run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
