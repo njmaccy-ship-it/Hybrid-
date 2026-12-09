@@ -1,0 +1,7 @@
+node_modules/
+www/
+ios/
+*.p12
+*.mobileprovision
+*.p8
+.env*
