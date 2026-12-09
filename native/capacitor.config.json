@@ -1,0 +1,8 @@
+{
+  "appId": "app.hybrid.performance",
+  "appName": "HYBRID",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always"
+  }
+}
