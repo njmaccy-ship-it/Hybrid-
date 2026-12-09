@@ -1,0 +1,22 @@
+{
+  "name": "hybrid-ios",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prepare:web": "node prepare-web.mjs",
+    "ios:init": "npm run prepare:web && cap add ios",
+    "ios:sync": "npm run prepare:web && cap sync ios",
+    "ios:open": "cap open ios"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}
